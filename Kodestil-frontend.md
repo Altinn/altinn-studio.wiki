@@ -1,0 +1,1 @@
+Her er en oversikt over regler som vi følger i koden.
