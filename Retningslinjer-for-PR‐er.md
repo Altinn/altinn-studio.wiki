@@ -1,4 +1,6 @@
-Her er en oversikt over retningslinjene vi følger når vi deler kodeeendringer ("pull requests"/PR-er) # Praktiske retningslinjer
+Her er en oversikt over retningslinjene vi følger når vi deler kodeeendringer ("pull requests"/PR-er).
+
+# Praktiske retningslinjer
 
 ## Skriv en tydelig beskrivelse
 
@@ -66,7 +68,7 @@ Vi bruker standarden [Conventional Commitst](https://www.conventionalcommits.org
 |---|---|---|
 | `feat` | Ny funksjonalitet. | `feat: Add delete button to the text resource overview` |
 | `fix` | Øvrige funksjonelle endringer. | `fix: Align buttons in the settings dialog` |
-| `perf` | Endringer som forbedrer ytelsen til løsningen er eksponert mot brukerne, men som ikke er funksjonelle. | `perf: Remove redundant useEffect dependencies from the code list editor` |
+| `perf` | Endringer som forbedrer ytelsen til løsningen som er eksponert mot brukerne, men som ikke er funksjonelle. | `perf: Remove redundant useEffect dependencies from the code list editor` |
 | `test` | Endringer som kun gjelder automatiserte tester. | `test: Add tests for 404 errors on the layout endpoint` |
 | `build` | Endringer i byggesystemet og eksterne avhengigheter. | `build: Update The Design System to version 1.0.1` |
 | `ci` | Endringer forbundet med kontinuerlig integrasjon, som Github Workflows. | `ci: Add a lint rule for maximum number of parameters in a function` |
