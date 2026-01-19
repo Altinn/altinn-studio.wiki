@@ -16,16 +16,16 @@ Vi bruker [Jest](https://jestjs.io/) til enhetstester for Typescript-koden og ko
 | Mappe | Beskrivelse |
 |---|---|
 | `admin` |  |
-| `app-development` |  |
-| `app-preview` |  |
-| `dashboard` |  |
-| `language` |  |
-| `libs` |  |
-| `packages` |  |
-| `resourceadm` |  |
-| `scripts` |  |
-| `studio-root` |  |
-| `testing` |  |
+| `app-development` | React-app for appredigeringsverktøyet. |
+| `app-preview` | React-app for forhåndsvisning av apper. |
+| `dashboard` | React-app for dashbordet. |
+| `language` | Tekster. |
+| `libs` | Interne biblioteker som vi bruker på tvers av appene. |
+| `packages` | Interne biblioteker, men mer omfattende enn bibliotekene i `libs`. Med unntak av `shared`, brukes hvert av disse kun på ett sted. Vi bør ta sikte på å flytte disse slik at de enten ligger nærmere der de brukes eller under `libs`. |
+| `resourceadm` | Ressursadmin-appen. Forvaltes av autorisasjonsteamet. |
+| `scripts` | Diverse hjelpeskript for utviklere. |
+| `studio-root` | React-app for hovedsiden. |
+| `testing` | Her ligger ende-til-ende-testene, bruksmønstertestene og diverse testverktøy som brukes på tvers. |
 
 ## Backend
 Mer info kommer.
