@@ -101,7 +101,7 @@ Vi bruker [React Testing Library](https://testing-library.com/docs/react-testing
 - **Sending av data mellom sammensatte komponenter.** Noen komponenter, særlig i `@studio/components`, er laget for å bli brukt sammen med hverandre. Når en slik komponent er avhengig av data fra en forelderkomponent, er `Context` den mest naturlige løsningen.
 - **Internt i store komponenter.** I noen situasjoner kan det gi mening å bruke `Context` til å håndtere tilstandsdata i en stor komponent for å unngå såkalt "props-drilling". Dette går imidlertid negativt ut over skalerbarheten til underkomponentene som bruker denne dataen, så det er viktig å kun gjøre dette når underkomponentene ikke skal gjenbrukes i andre deler av løsningen. I disse situasjonene bør vi alltid vurdere å sende dataen gjennom propper i stedet.
 
-I alle situasjoner som ikke er omtalt over, sender vi data gjennom propper. Det kan ofte være fristende å bruke `Context` for å redusere antallet propper, men det løser egentlig ikke så mye, siden komponenten fortsatt har like mange `avhengigheter` til informasjon. `Context` gjør det bare vanskeligere å finne kilden til informasjonen. Hvis en komponent har veldig mange propper, kan det være et symptom på at dataen er dårlig strukturert.
+I alle situasjoner som ikke er omtalt over, sender vi data gjennom propper. Det kan ofte være fristende å bruke `Context` for å redusere antallet propper, men det løser egentlig ikke så mye, siden komponenten fortsatt har like mange **avhengigheter** til informasjon. `Context` gjør det bare vanskeligere å finne kilden til informasjonen. Hvis en komponent har veldig mange propper, kan det være et symptom på at dataen er dårlig strukturert.
 
 # CSS og HTML
 ## Generelt
