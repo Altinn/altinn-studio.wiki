@@ -1,1 +1,1 @@
-Welcome to the altinn-studio wiki!
+Denne wikien inneholder dokumentasjon som er rettet mot utviklere av Altinn. Her skal vi samle teknisk dokumentasjon knyttet til de forksjellige komponentene som produktet består av, hvilke retningslinjer som gjelder under utvikling og veiledning til hvordan man kan kjøre opp og teste produktet lokalt.
