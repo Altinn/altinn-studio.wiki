@@ -1,1 +1,0 @@
-Wikien er under arbeid. Her kommer informasjon til utviklere om teknisk struktur og hvilke regler og prinsipper som gjelder i de ulike delene av koden.
