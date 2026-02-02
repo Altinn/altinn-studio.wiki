@@ -78,6 +78,40 @@ React components should only contain code related to the presentation of data. D
 
 This principle makes it easy to test the data processing, since the tests don't need to take the complexity of React and DOM concepts into account. They only need to focus on input and output values. On the other side, the React component tests must cover presentation and user interactions, but they con't need to care about the details of the data.
 
+### Example
+The following example presents two text fields that accept an integer number and the sum of these two numbers. The sum is calculated using a function named `add`, which is not defined inside the component code. This function takes care of all the data processing: It converts the two terms from strings to numbers, adds them together and parses the result back to a string. Thus, the component code only contains state and event handling and the presentation JSX.
+```typescript
+function App(): React.ReactNode {
+  const [firstTerm, setFirstTerm] = React.useState<string>('0');
+  const [secondTerm, setSecondTerm] = React.useState<string>('0');
+
+  const sum = React.useMemo<string>(() => add(firstTerm, secondTerm), [firstTerm, secondTerm]);
+
+  const handleFirstTermChange: React.ChangeEventHandler<HTMLInputElement> = React.useCallback(
+    (event) => setFirstTerm(event.target.value),
+    []
+  );
+
+  const handleSecondTermChange: React.ChangeEventHandler<HTMLInputElement> = React.useCallback(
+    (event) => setSecondTerm(event.target.value),
+    []
+  );
+
+  const firstTermId = React.useId();
+  const secondTermId = React.useId();
+
+  return (
+    <>
+      <label htmlFor={firstTermId}>First term</label>
+      <input id={firstTermId} type='number' value={firstTerm} onChange={handleFirstTermChange}/>
+      <label htmlFor={secondTermId}>First term</label>
+      <input id={secondTermId} type='number' value={secondTerm} onChange={handleSecondTermChange}/>
+      <p>The sum is {sum}.</p>
+    </>
+  );
+}
+```
+
 ## CSS modules
 We use CSS modules tied to each component. The file name should match the component name with the suffix `.module.css`. We aim to separate style-related code from the actual content, so avoid using the `style` attribute as much as possible. See [the "CSS and HTML" section](#css-and-html) for detailed guidelines on how we use CSS.
 
