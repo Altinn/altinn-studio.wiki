@@ -27,6 +27,38 @@ We use [Jest](https://jestjs.io/) for unit tests of the Typescript code, combine
 | `studio-root`     | React app for the main page.                                                                                                                                                                       |
 | `testing`         | Contains end-to-end tests, usability pattern tests, and various test tools used across the apps.                                                                                                   |
 
+#### The `libs` folder
+The `libs` folder is the innermost layer of the frontend architecture, containing building blocks that we use all across the frontend code. It should not have any dependencies to other things in the `frontend` folder. Also, the number of external dependencies in each library should be strictly limited.
+
+Here is a graph that shows how the different libraries are tied to each other internally. An arrow means that the thing it points _from_ depends on the thing it points _to_. To avoid circular dependencies, arrows should only point from left to right in this graph.
+```mermaid
+graph LR
+    components --> pure-functions
+    components --> guard
+    components --> icons
+    components --> hooks
+    hooks --> pure-functions
+    hooks --> guard
+    pure-functions --> guard
+    content-library --> components
+    content-library --> icons
+    content-library --> pure-functions
+    content-library --> guard
+    feedback-form --> components
+    feedback-form --> icons
+    feedback-form --> pure-functions
+    feedback-form --> guard
+    assistant --> components
+    assistant --> icons
+    assistant --> pure-functions
+    assistant --> guard
+    feature-flags --> pure-functions
+    feature-flags --> guard
+    feature-flags --> hooks
+    browser-storage --> pure-functions
+    browser-storage --> guard
+```
+
 ## Backend
 More information to come.
 
