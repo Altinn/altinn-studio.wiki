@@ -4,7 +4,7 @@ Here is an overview of the rules we follow in the frontend code.
 > This page is a work in progress.
 
 # Typescript
-## Code Rules
+## Code rules
 - Functions must always have a return type.
 - A module should not export other functions than those used outside the module. The exception is when we want to have a direct unit test for something.
 - Functions used internally by another function should be located in the same folder as the function they are used in.
@@ -107,7 +107,7 @@ function App(): React.ReactNode {
     <>
       <label htmlFor={firstTermId}>First term</label>
       <input id={firstTermId} type='number' value={firstTerm} onChange={handleFirstTermChange}/>
-      <label htmlFor={secondTermId}>First term</label>
+      <label htmlFor={secondTermId}>Second term</label>
       <input id={secondTermId} type='number' value={secondTerm} onChange={handleSecondTermChange}/>
       <p>The sum is {sum}.</p>
     </>
