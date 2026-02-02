@@ -1,1 +1,4 @@
 This wiki contains documentation aimed at developers. Here, we will gather technical documentation related to the various components that make up the product, the guidelines that apply during development, and guidance on how to run and test the product locally.
+
+## Repository overview
+The main two main projects within this repository are [App](https://github.com/Altinn/altinn-studio/tree/main/src/App) and [Designer](https://github.com/Altinn/altinn-studio/tree/main/src/Designer). `App` consists of code related to the Altinn apps themselves, while `Designer` is the program used to build and manage the apps.
