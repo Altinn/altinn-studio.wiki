@@ -159,7 +159,7 @@ In all situations not mentioned above, we pass data through props. It can often 
 - Use pseudo-classes instead of custom classes and attribute selectors where possible. For example, use `:hover` instead of using JavaScript to determine whether the mouse is over an element, and `:disabled` instead of `[disabled]`.
 - `!important` should only be used as a last resort if it is not possible to increase specificity within reasonable limits.
 
-## Class Names
+## Class names
 - We distinguish between two types of class names: _Main classes_, which describe what something is, and _state classes_, which describe a state.
   - A main class should be a noun, e.g., `button`.
   - A state class should describe the state, e.g., `closed` or `withValue`.
