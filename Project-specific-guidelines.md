@@ -1,7 +1,7 @@
 Here is an overview of specific guidelines for each project.
 
 # Designer
-The files located in [src/Designer](https://github.com/Altinn/altinn-studio/tree/d5a5e7f80163dc5861af2e21edb56034124f96d2/src/Designer) belong to the Studio tool. This is developed with frontend code written in TypeScript and backend code written in C#.
+The files located in [src/Designer](https://github.com/Altinn/altinn-studio/tree/d5a5e7f80163dc5861af2e21edb56034124f96d2/src/Designer) belong to the Studio tool. This is developed with frontend code written in Typescript and backend code written in C#.
 
 ## Frontend
 The files located in [src/Designer/frontend](https://github.com/Altinn/altinn-studio/tree/d5a5e7f80163dc5861af2e21edb56034124f96d2/src/Designer/frontend) belong to the frontend part of the Studio tool.
