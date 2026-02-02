@@ -90,12 +90,12 @@ function App(): React.ReactNode {
     [firstTerm, secondTerm]
   );
 
-  const handleFirstTermChange: React.ChangeEventHandler<HTMLInputElement> = React.useCallback(
+  const handleFirstTermChange = React.useCallback<React.ChangeEventHandler<HTMLInputElement>>(
     (event) => setFirstTerm(event.target.value),
     []
   );
 
-  const handleSecondTermChange: React.ChangeEventHandler<HTMLInputElement> = React.useCallback(
+  const handleSecondTermChange = React.useCallback<React.ChangeEventHandler<HTMLInputElement>>(
     (event) => setSecondTerm(event.target.value),
     []
   );
