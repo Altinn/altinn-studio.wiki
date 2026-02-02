@@ -73,12 +73,13 @@ The advantage of an enum is that it is easy to locate where it is used and, sinc
 _Use an enum in cases where we need to iterate over the valid values at least once in the code. In all other cases, use union types._
 
 # React
-## General
-- React components should only contain code related to the presentation of data. Data processing should be defined in separate files that are not dependent on the React framework. This means a React component should not have any knowledge of the structure of the data it processes. All data extraction and modification should be handled by functions defined outside the component code.
-- We use CSS modules tied to each component. The file name should match the component name with the suffix `.module.css`. We aim to separate style-related code from the actual content, so avoid using the `style` attribute as much as possible.
-- As far as possible, use React's built-in `on` properties instead of JavaScript's `addEventListener`.
-- `React.Children` should not be used. See [React's documentation on alternatives](https://react.dev/reference/react/Children#alternatives).
-- `React.cloneElement` should not be used. See [React's documentation on alternatives](https://react.dev/reference/react/cloneElement#alternatives).
+## Separate presentation and data processing
+React components should only contain code related to the presentation of data. Data processing should be defined in separate files that are not dependent on the React framework. This means a React component should not have any knowledge of the structure of the data it processes. All data extraction and modification should be handled by functions defined outside the component code.
+
+This principle makes it easy to test the data processing, since the tests don't need to take the complexity of React and DOM concepts into account. They only need to focus on input and output values. On the other side, the React component tests must cover presentation and user interactions, but they con't need to care about the details of the data.
+
+## CSS modules
+We use CSS modules tied to each component. The file name should match the component name with the suffix `.module.css`. We aim to separate style-related code from the actual content, so avoid using the `style` attribute as much as possible. See [the "CSS and HTML" section](#css-and-html) for detailed guidelines on how we use CSS.
 
 ## Naming conventions
 - Properties with functions triggered by events should be prefixed with `on`, e.g., `onChange`. If the property calls a function defined within the same component, it should be named `handle` plus the event name, e.g., `onChange={handleChange}`.
@@ -102,6 +103,11 @@ We use [React Testing Library](https://testing-library.com/docs/react-testing-li
 - **Internally within large components.** In some situations, it may make sense to use `Context` to manage state data in a large component to avoid props drilling. However, this negatively impacts the scalability of child components using this data, so it is important to only do this when the child components are not intended to be reused elsewhere in the solution. In these situations, we should always consider passing the data through props instead.
 
 In all situations not mentioned above, we pass data through props. It can often be tempting to use `Context` to reduce the number of props, but this does not actually solve much, as the component still has the same **dependencies** on information. `Context` just makes it harder to find the source of the information. Also, if a component has many props, it may be a symptom of poorly structured data.
+
+## Other rules
+- As far as possible, use React's built-in `on` properties instead of JavaScript's `addEventListener`.
+- `React.Children` should not be used. See [React's documentation on alternatives](https://react.dev/reference/react/Children#alternatives).
+- `React.cloneElement` should not be used. See [React's documentation on alternatives](https://react.dev/reference/react/cloneElement#alternatives).
 
 # CSS and HTML
 ## General
