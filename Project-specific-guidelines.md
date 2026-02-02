@@ -33,33 +33,37 @@ The `libs` folder is the innermost layer of the frontend architecture, containin
 Here is a graph that shows how the different libraries are tied to each other internally. An arrow means that the thing it points _from_ depends on the thing it points _to_. To avoid circular dependencies, arrows should only point from left to right in this graph.
 ```mermaid
 graph LR
-    components --> pure-functions
-    components --> guard
-    components --> icons
-    components --> hooks
-    hooks --> pure-functions
-    hooks --> guard
-    pure-functions --> guard
-    content-library --> components
-    content-library --> icons
-    content-library --> hooks
-    content-library --> pure-functions
-    content-library --> guard
-    feedback-form --> components
-    feedback-form --> icons
-    feedback-form --> hooks
-    feedback-form --> pure-functions
-    feedback-form --> guard
-    assistant --> components
-    assistant --> icons
-    assistant --> hooks
-    assistant --> pure-functions
-    assistant --> guard
-    feature-flags --> pure-functions
-    feature-flags --> guard
-    feature-flags --> hooks
-    browser-storage --> pure-functions
-    browser-storage --> guard
+    subgraph Independent of React
+        pure-functions --> guard
+        browser-storage --> pure-functions
+        browser-storage --> guard
+    end
+    subgraph React-dependent stuff
+        hooks --> pure-functions
+        hooks --> guard
+        components --> pure-functions
+        components --> guard
+        components --> icons
+        components --> hooks
+        feature-flags --> pure-functions
+        feature-flags --> guard
+        feature-flags --> hooks
+        content-library --> components
+        content-library --> icons
+        content-library --> hooks
+        content-library --> pure-functions
+        content-library --> guard
+        feedback-form --> components
+        feedback-form --> icons
+        feedback-form --> hooks
+        feedback-form --> pure-functions
+        feedback-form --> guard
+        assistant --> components
+        assistant --> icons
+        assistant --> hooks
+        assistant --> pure-functions
+        assistant --> guard
+    end
 ```
 
 ## Backend
