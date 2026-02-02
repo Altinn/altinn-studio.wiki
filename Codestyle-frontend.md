@@ -85,7 +85,10 @@ function App(): React.ReactNode {
   const [firstTerm, setFirstTerm] = React.useState<string>('0');
   const [secondTerm, setSecondTerm] = React.useState<string>('0');
 
-  const sum = React.useMemo<string>(() => add(firstTerm, secondTerm), [firstTerm, secondTerm]);
+  const sum = React.useMemo<string>(
+    () => add(firstTerm, secondTerm), // This is where the magic happens
+    [firstTerm, secondTerm]
+  );
 
   const handleFirstTermChange: React.ChangeEventHandler<HTMLInputElement> = React.useCallback(
     (event) => setFirstTerm(event.target.value),
