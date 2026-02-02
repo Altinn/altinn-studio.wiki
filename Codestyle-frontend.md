@@ -68,7 +68,7 @@ The same values as a union type:
 type Size = 'small' | 'medium' | 'large';
 ```
 
-The advantage of an enum is that it is easy to locate where it is used and possible to iterate over the values. However, it requires more code to define and must always be imported when used. Therefore, we follow this rule:
+The advantage of an enum is that it is easy to locate where it is used and, since it is available in runtime, it is possible to iterate over the values. However, it requires more code to define and must always be imported when used. Therefore, we follow this rule:
 
 _Use an enum in cases where we need to iterate over the valid values at least once in the code. In all other cases, use union types._
 
