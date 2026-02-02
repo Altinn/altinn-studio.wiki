@@ -12,7 +12,7 @@ The Designer frontend is a [React](https://react.dev/)-based app written in [Typ
 ### Tools for testing and quality assurance
 We use [Jest](https://jestjs.io/) for unit tests of the Typescript code, combined with [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) for testing React functionality.
 
-### File Structure
+### File structure
 | Folder            | Description                                                                                                                                                                                        |
 |-------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `admin`           |                                                                                                                                                                                                    |
