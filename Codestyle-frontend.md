@@ -79,7 +79,7 @@ React components should only contain code related to the presentation of data. D
 This principle makes it easy to test the data processing, since the tests don't need to take the complexity of React and DOM concepts into account. They only need to focus on input and output values. On the other side, the React component tests must cover presentation and user interactions, but they con't need to care about the details of the data.
 
 ### Example
-The following example presents two text fields that accept an integer number and the sum of these two numbers. The sum is calculated using a function named `add`, which is not defined inside the component code. This function takes care of all the data processing: It converts the two terms from strings to numbers, adds them together and parses the result back to a string. Thus, the component code only contains state and event handling and the presentation JSX.
+The following example presents two text fields that accept an integer number and the sum of these two numbers. The sum is calculated using a function named `add`, which is defined outside of the component code and has its own unit tests. This function takes care of all the data processing: It converts the two terms from strings to numbers, adds them together and parses the result back to a string. Thus, the component code only contains state and event handling and the presentation JSX.
 ```typescript
 function App(): React.ReactNode {
   const [firstTerm, setFirstTerm] = React.useState<string>('0');
