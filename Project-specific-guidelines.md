@@ -42,14 +42,17 @@ graph LR
     pure-functions --> guard
     content-library --> components
     content-library --> icons
+    content-library --> hooks
     content-library --> pure-functions
     content-library --> guard
     feedback-form --> components
     feedback-form --> icons
+    feedback-form --> hooks
     feedback-form --> pure-functions
     feedback-form --> guard
     assistant --> components
     assistant --> icons
+    assistant --> hooks
     assistant --> pure-functions
     assistant --> guard
     feature-flags --> pure-functions
