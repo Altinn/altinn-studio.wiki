@@ -1,46 +1,46 @@
-Her kommer en oversikt over spesifikke retningslinjer for hvert prosjekt.
+Here is an overview of specific guidelines for each project.
 
 # Designer
-Filene som ligger i [src/Designer](https://github.com/Altinn/altinn-studio/tree/d5a5e7f80163dc5861af2e21edb56034124f96d2/src/Designer) tilhører Studio-verktøyet. Dette er utviklet med frontendkode skrevet i Typescript og backendkode skrevet i C#.
+The files located in [src/Designer](https://github.com/Altinn/altinn-studio/tree/d5a5e7f80163dc5861af2e21edb56034124f96d2/src/Designer) belong to the Studio tool. This is developed with frontend code written in TypeScript and backend code written in C#.
 
 ## Frontend
-Filene som ligger i [src/Designer/frontend](https://github.com/Altinn/altinn-studio/tree/d5a5e7f80163dc5861af2e21edb56034124f96d2/src/Designer/frontend) tilhører frontenddelen av Studio-verktøyet.
+The files located in [src/Designer/frontend](https://github.com/Altinn/altinn-studio/tree/d5a5e7f80163dc5861af2e21edb56034124f96d2/src/Designer/frontend) belong to the frontend part of the Studio tool.
 
-### Teknologier
-Designer frontend er en [React](https://react.dev/)-basert app skrevet med [Typescript](https://www.typescriptlang.org/) og som bygges med [Vite](https://vite.dev/). I tillegg er [Tanstack Query](https://tanstack.com/query/latest), [React Router](https://reactrouter.com/), CSS-moduler og [I18Next](https://www.i18next.com/) sentrale verktøy.
+### Technologies
+The Designer frontend is a [React](https://react.dev/)-based app written in [Typescript](https://www.typescriptlang.org/) and built with [Vite](https://vite.dev/). Additionally, key tools include [Tanstack Query](https://tanstack.com/query/latest), [React Router](https://reactrouter.com/), CSS modules, and [I18Next](https://www.i18next.com/).
 
-### Verktøy for test og kvalitet
-Vi bruker [Jest](https://jestjs.io/) til enhetstester for Typescript-koden og kombinerer det med [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) der vi tester React-funksjonalitet.
+### Tools for testing and quality assurance
+We use [Jest](https://jestjs.io/) for unit tests of the Typescript code, combined with [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) for testing React functionality.
 
-### Filstruktur
-| Mappe | Beskrivelse |
-|---|---|
-| `admin` |  |
-| `app-development` | React-app for appredigeringsverktøyet. |
-| `app-preview` | React-app for forhåndsvisning av apper. |
-| `dashboard` | React-app for dashbordet. |
-| `language` | Tekster. |
-| `libs` | Interne biblioteker som vi bruker på tvers av appene. |
-| `packages` | Interne biblioteker, men mer omfattende enn bibliotekene i `libs`. Med unntak av `shared`, brukes hvert av disse kun på ett sted. Vi bør ta sikte på å flytte disse slik at de enten ligger nærmere der de brukes eller under `libs`. |
-| `resourceadm` | Ressursadmin-appen. Forvaltes av autorisasjonsteamet. |
-| `scripts` | Diverse hjelpeskript for utviklere. |
-| `studio-root` | React-app for hovedsiden. |
-| `testing` | Her ligger ende-til-ende-testene, bruksmønstertestene og diverse testverktøy som brukes på tvers. |
+### File Structure
+| Folder            | Description                                                                                                                                                                                        |
+|-------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `admin`           |                                                                                                                                                                                                    |
+| `app-development` | React app for the app editing tool.                                                                                                                                                                |
+| `app-preview`     | React app for previewing apps.                                                                                                                                                                     |
+| `dashboard`       | React app for the dashboard.                                                                                                                                                                       |
+| `language`        | Texts.                                                                                                                                                                                             |
+| `libs`            | Internal libraries used across the apps.                                                                                                                                                           |
+| `packages`        | Internal libraries, but more extensive than those in `libs`. Except for `shared`, each of these is only used in one place. We should aim to move these closer to where they are used or to `libs`. |
+| `resourceadm`     | Resource admin app. Managed by the authorisation team.                                                                                                                                             |
+| `scripts`         | Various helper scripts for developers.                                                                                                                                                             |
+| `studio-root`     | React app for the main page.                                                                                                                                                                       |
+| `testing`         | Contains end-to-end tests, usability pattern tests, and various test tools used across the apps.                                                                                                   |
 
 ## Backend
-Mer info kommer.
+More information to come.
 
-## Lokal utvikling
-Mer info kommer.
+## Local development
+More information to come.
 
-## Ende-til-ende-tester
-Vi har satt opp ende-til-ende-tester med [Playwright](https://playwright.dev/). Disse ligger i [src/Designer/frontend/testing/playwright](https://github.com/Altinn/altinn-studio/tree/d5a5e7f80163dc5861af2e21edb56034124f96d2/src/Designer/frontend/testing/playwright).
+## End-to-end tests
+We have set up end-to-end tests using [Playwright](https://playwright.dev/). These are located in [src/Designer/frontend/testing/playwright](https://github.com/Altinn/altinn-studio/tree/d5a5e7f80163dc5861af2e21edb56034124f96d2/src/Designer/frontend/testing/playwright).
 
 # App
-Filene som ligger i `src/App` er biblioteker som brukes av appene som Studio-verktøyet setter opp.
+The files located in `src/App` are libraries used by the apps set up by the Studio tool.
 
 ## `app-frontend-react`
-Mer info kommer.
+More information to come.
 
 ## `app-lib-dotnet`
-Mer info kommer.
+More information to come.

@@ -1,1 +1,1 @@
-Denne wikien inneholder dokumentasjon som er rettet mot utviklere av Altinn. Her skal vi samle teknisk dokumentasjon knyttet til de forksjellige komponentene som produktet består av, hvilke retningslinjer som gjelder under utvikling og veiledning til hvordan man kan kjøre opp og teste produktet lokalt.
+This wiki contains documentation aimed at developers. Here, we will gather technical documentation related to the various components that make up the product, the guidelines that apply during development, and guidance on how to run and test the product locally.

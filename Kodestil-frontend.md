@@ -1,32 +1,32 @@
-Her er en oversikt over regler som vi følger i frontendkoden.
+Here is an overview of the rules we follow in the frontend code.
 
 > [!NOTE]
-> Denne siden er under arbeid.
+> This page is a work in progress.
 
 # Typescript
-## Koderegler
-- Funksjoner skal alltid ha returtype.
-- I utgangspunktet skal ikke en modul eksportere andre funksjoner enn dem som brukes utenfor modulen. Unntaket er når det er noe vi ønsker å ha en direkte enhetstest på.
-- Funksjoner som brukes internt i en annen funksjon skal ligge i samme mappe som funksjonen de brukes i.
-- Objekttyper som det utføres mange handlinger på bør defineres som klasser. Tilhørende funksjoner bør samles i denne klassen i stedet for å være definert i en separat `utils`-fil.
-- Ternære uttrykk skal ikke nøstes. I stedet bør vi bruke `else if` (eventuelt `switch` hvis det går) eller dele opp uttrykket i flere funksjoner. Alle former for nøstede uttrykk bryter med prinsippet om å ikke ha mer enn ett abstraksjonsnivå.
+## Code Rules
+- Functions must always have a return type.
+- A module should not export other functions than those used outside the module. The exception is when we want to have a direct unit test for something.
+- Functions used internally by another function should be located in the same folder as the function they are used in.
+- Object types that are subject to many operations should be defined as classes. Related functions should be grouped within this class instead of being defined in a separate `utils` file.
+- Ternary expressions must not be nested. Instead, use `else if` (or `switch` if applicable) or split the expression into multiple functions. All forms of nested expressions violate the principle of having only one level of abstraction.
 
-## Navnekonvensjoner
-- Filer og mapper som eksporterer én ting skal ha samme navn som det de eksporterer. For eksempel skal en fil som kun eksporterer typen `ExampleType` hete `ExampleType.ts`. Unntaket er når det er tilrettelagt for å eksportere flere ting i samme kategori. For eksempel kan en fil hete `constants.ts` selv om den bare eksporterer én konstant.
-- Filer og mapper som eksporterer mer enn én ting skal navngis med “Kebab case”. Det vil si at ordene er adskilt med bindestrek. Et eksempel er `dom-utils` for en mappe som eksporterer flere funksjoner relatert til DOM-modellen.
-- Suffikset `utils` skal brukes på filer og klasser som samler funksjoner for en gitt datatype eller komponent.
-- Typer som brukes på nettverksforespørsler skal ha et av suffiksene `Payload`, `Response` eller `Params` avhengig av hvilken rolle typen har.
-- Lister skal navngis enten i flertallsform av enheten som listes opp (for eksempel `options`) eller med et suffiks som `List` eller `Group` (for eksempel `optionList`).
+## Naming conventions
+- Files and folders exporting a single item must have the same name as the item they export. For example, a file exporting only the type `ExampleType` should be named `ExampleType.ts`. The exception is when it is designed to export multiple items in the same category. For example, a file may be named `constants.ts` even if it only exports one constant.
+- Files and folders exporting multiple items should use "kebab case". This means words are separated by hyphens. For example, `dom-utils` for a folder exporting several functions related to the DOM model.
+- The suffix `utils` should be used for files and classes that group functions for a given data type or component.
+- Types used in network requests should have one of the suffixes `Payload`, `Response`, or `Params`, depending on the role of the type.
+- Lists should be named either in the plural form of the entity being listed (e.g., `options`) or with a suffix like `List` or `Group` (e.g., `optionList`).
 
-## Enhetstester
-Vi bruker [Jest](https://jestjs.io/) som testverktøy for Typescript.
+## Unit tests
+We use [Jest](https://jestjs.io/) as the testing framework for TypeScript.
 
-### Bruk av `describe`-blokker
-Enhetstester for en gitt funksjon skal grupperes i en `describe`-blokk med navnet på funskjonen. Vi grupperer også alle tester i samme fil i én stor `describe`-blokk, siden enkelte kodeverktøy (f.eks. Webstorm) har hjelpemidler som da gjør det enkelt å utløse alle testene i filen.
+### Use of `describe` blocks
+Unit tests for a given function should be grouped in a `describe` block named after the function. We also group all tests in the same file into one large `describe` block, as some code tools (e.g., WebStorm) provide utilities that make it easy to trigger all tests in one such block vg .
 
-Eksempel:
+Example:
 ```typescript
-describe('filnavn', () => {
+describe('filename', () => {
   describe('function1', () => {
     it('Returns true when given a string', () => {
       const result = function1('test');
@@ -48,13 +48,13 @@ describe('filnavn', () => {
 });
 ```
 
-### `it` eller `test`?
-Funksjonene `it` og `test` er ekvivalente. Bruk `it` når det kombinert med den første parameteren kan leses som en setning, som i eksemplene over. I alle andre tilfeller, bruk `test`.
+### `it` or `test`?
+The `it` and `test` functions are equivalent. Use `it` when, combined with the first parameter, it reads as a sentence, as in the examples above. In all other cases, use `test`.
 
-## Enum kontra kombinasjonstype
-Noen ganger må vi velge om vi skal bruke et `enum` eller en type som ganske enkelt sier hvilke verdier en variabel skal ha.
+## Enum vs. union type
+Sometimes we need to choose between using an `enum` or a type that simply specifies the valid values for a variable.
 
-Eksempel på enum:
+Example of an enum:
 ```typescript
 enum Size {
   Small = 'small',
@@ -63,60 +63,60 @@ enum Size {
 }
 ```
 
-De samme verdiene som en kombinasjonstype:
+The same values as a union type:
 ```typescript
 type Size = 'small' | 'medium' | 'large';
 ```
 
-Fordelen med et enum er at det er lett å finne frem til stedene hvor det er brukt og at det er mulig å iterere over de ulike verdiene. Det krever imidlertid mer kode å definere det, og det må alltid importeres når det tas i bruk. Vi følger derfor følgende regel:
+The advantage of an enum is that it is easy to locate where it is used and possible to iterate over the values. However, it requires more code to define and must always be imported when used. Therefore, we follow this rule:
 
-_Vi bruker enum i tilfeller hvor vi på minst ett sted i koden må iterere over de gyldige verdiene. I alle andre tilfeller bruker vi kombinasjonstyper._
+_Use an enum in cases where we need to iterate over the valid values at least once in the code. In all other cases, use union types._
 
 # React
-## Generelt
-- React-komponenter skal kun inneholde kode relatert til presentasjon av data. Databehandlingen skal være definert i egne filer som ikke er avhengige av React-rammeverket. Det vil si at en React-komponent ikke skal ha noe forhold til strukturen til dataen den behandler. Alt av dataekstrahering og ‑modifikasjon skal skje ved hjelp av funksjoner som er definert utenfor komponentkoden.
-- Vi bruker CSS-moduler knyttet til hver komponent. Filnavnet skal være det samme som komponentnavnet med suffikset `.module.css`. Vi ønsker å adskille stilrelatert kode fra det faktiske innholdet, så unngå å bruke `style`-egenskapen så langt det lar seg gjøre.
-- Så langt det er mulig bruker vi Reacts innebygde on-egenskaper fremfor Javascripts addEventListener.
-- `React.Children` skal ikke brukes. Se [Reacts dokumentasjon om alternativer](https://react.dev/reference/react/Children#alternatives).
-- `React.cloneElement` skal ikke brukes. Se [Reacts dokumentasjon om alternativer](https://react.dev/reference/react/cloneElement#alternatives).
+## General
+- React components should only contain code related to the presentation of data. Data processing should be defined in separate files that are not dependent on the React framework. This means a React component should not have any knowledge of the structure of the data it processes. All data extraction and modification should be handled by functions defined outside the component code.
+- We use CSS modules tied to each component. The file name should match the component name with the suffix `.module.css`. We aim to separate style-related code from the actual content, so avoid using the `style` attribute as much as possible.
+- As far as possible, use React's built-in `on` properties instead of JavaScript's `addEventListener`.
+- `React.Children` should not be used. See [React's documentation on alternatives](https://react.dev/reference/react/Children#alternatives).
+- `React.cloneElement` should not be used. See [React's documentation on alternatives](https://react.dev/reference/react/cloneElement#alternatives).
 
-## Navnekonvensjoner
-- Egenskaper med funksjoner som blir utløst av hendelser skal prefikses med `on`, for eksempel `onChange`. Hvis egenskapen kaller en funskjon som er definert innenfor samme komponent, bør denne hete `handle` pluss navnet på den samme hendelsen, for eksempel `onChange={handleChange}`.
-- Funksjonsnavn skal bare starte med `handle` når navnet beskriver hva funksjonen blir utløst av, ikke hva funksjonen gjør. For eksempel skal ikke en funksjon hete `handleSave` hvis funksjonen utfører selve lagringen; da bør den bare hete `save`. Men det går fint å skrive `onChange={save}`.
--En komponents egenskaper skal ikke overstyre egenskaper med samme navn på underkomponenter. For eksempel hvis en komponent inneholder en knapp, og denne komponenten har en egenskap med navnet `onClick`, må knappens `onClick`-funksjon kalle forelderkomponentens `onClick`-funksjon med samme data. Dersom det er ønskelig å bruke knappens `onClick`-funksjon til å utløse en funksjon på forelderkomponenten med andre parametre eller i mer spesifikke tilfeller, må funksjonen på forelderkomponenten ha et annet navn.
-- Hooks som er bygget på `useQuery` har suffikset `Query`.
-- Hooks som er bygget på `useMutation` har suffikset `Mutation`.
+## Naming conventions
+- Properties with functions triggered by events should be prefixed with `on`, e.g., `onChange`. If the property calls a function defined within the same component, it should be named `handle` plus the event name, e.g., `onChange={handleChange}`.
+- Function names should only start with `handle` when the name describes what triggers the function, not what the function does. For example, a function should not be named `handleSave` if it performs the actual saving; it should simply be named `save`. However, `onChange={save}` is acceptable.
+- A component's properties should not override properties with the same name on child components. For example, if a component contains a button and has a property named `onClick`, the button's `onClick` function must call the parent component's `onClick` function with the same data. If the button's `onClick` function is intended to trigger a function on the parent component with different parameters or in more specific cases, the parent component's function must have a different name.
+- Hooks built on `useQuery` have the suffix `Query`.
+- Hooks built on `useMutation` have the suffix `Mutation`.
 
-## Komponenttester
-Vi bruker [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) til testing av komponenter.
+## Component tests
+We use [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) for testing components.
 
-- Selektorer i testene skal velges i henhold til [retningslinjene for prioritet](https://testing-library.com/docs/queries/about/#priority).
-- Alle funksjoner som brukes av React-komponenter (altså funksjonene på toppen av databehandlingslaget) skal ha egne enhetstester.
-- Vi bruker `toBeInTheDocument` i testene for å verifisere at et element er tilgjengelig. (En `get`-funksjon er i utgangspunktet tilstrekkelig; `toBeInTheDocument` er kun for å tydeliggjøre hva vi tester.)
+- Selectors in tests should be chosen according to [the priority guidelines](https://testing-library.com/docs/queries/about/#priority).
+- All functions used by React components (i.e., functions at the top of the data processing layer) must have their own unit tests.
+- We use `toBeInTheDocument` in tests to verify that an element is accessible. (A `get` function is generally sufficient; `toBeInTheDocument` is only to clarify what we are testing.)
 
-## Bruk av `Context`
-`Context` er et veldig nyttig verktøy i React, men det er viktig å bruke det med omhu. Selv om det kan spare oss for mange linjer kode, gjør det det også vanskeligere å se hvilke data en komponent er avhengig av og hvor den kommer fra. Vi bruker `Context` til å løse følgende problemstillinger:
+## Use of `Context`
+`Context` is a very useful tool in React, but it is important to use it sparingly. While it can save many lines of code, it also makes it harder to see what data a component depends on and where it comes from. We use `Context` to solve the following problems:
 
-- **Innhenting av data fra en globalt tilgjengelig kilde.** Det kan være data fra Tanstack Query-lageret eller data fra brukerens nettleser, som for eksempel informasjonskapsler. Fordelen med å bruke `Context` i denne sammenhengen er at det gjør det lett å mocke denne dataen i testene. React Router faller også inn under denne kategorien, men der er `Context` bygget inn i verktøyene. I tester som er avhengige av React Router bør vi bruke `MemoryRouter` til å mocke parametrene fra adressen.
-- **Sending av data mellom sammensatte komponenter.** Noen komponenter, særlig i `@studio/components`, er laget for å bli brukt sammen med hverandre. Når en slik komponent er avhengig av data fra en forelderkomponent, er `Context` den mest naturlige løsningen.
-- **Internt i store komponenter.** I noen situasjoner kan det gi mening å bruke `Context` til å håndtere tilstandsdata i en stor komponent for å unngå såkalt "props-drilling". Dette går imidlertid negativt ut over skalerbarheten til underkomponentene som bruker denne dataen, så det er viktig å kun gjøre dette når underkomponentene ikke skal gjenbrukes i andre deler av løsningen. I disse situasjonene bør vi alltid vurdere å sende dataen gjennom propper i stedet.
+- **Fetching data from a globally available source.** This could be data from the Tanstack Query store or data from the user's browser, such as cookies. The advantage of using `Context` in this case is that it makes it easy to mock this data in tests. React Router also falls into this category. In tests dependent on React Router, we should use `MemoryRouter` to mock parameters from the URL.
+- **Passing data between composite components.** Some components, especially in `@studio/components`, are designed to be used together. When such a component depends on data from a parent component, `Context` is the most natural solution.
+- **Internally within large components.** In some situations, it may make sense to use `Context` to manage state data in a large component to avoid props drilling. However, this negatively impacts the scalability of child components using this data, so it is important to only do this when the child components are not intended to be reused elsewhere in the solution. In these situations, we should always consider passing the data through props instead.
 
-I alle situasjoner som ikke er omtalt over, sender vi data gjennom propper. Det kan ofte være fristende å bruke `Context` for å redusere antallet propper, men det løser egentlig ikke så mye, siden komponenten fortsatt har like mange **avhengigheter** til informasjon. `Context` gjør det bare vanskeligere å finne kilden til informasjonen. Hvis en komponent har veldig mange propper, kan det være et symptom på at dataen er dårlig strukturert.
+In all situations not mentioned above, we pass data through props. It can often be tempting to use `Context` to reduce the number of props, but this does not actually solve much, as the component still has the same **dependencies** on information. `Context` just makes it harder to find the source of the information. Also, if a component has many props, it may be a symptom of poorly structured data.
 
-# CSS og HTML
-## Generelt
-- Globale CSS-variabler innenfor en pakke skal være prefikset med pakkenavn.
-- Visuell fremstilling skal som hovedregel implementeres med CSS. For eksempel bruker vi `border` i CSS i stedet for `<hr>` (`divider`) i HTML. På den måten opprettholder vi et tydelig skille mellom stil og innhold.
-- Unngå å bruke `position` i CSS så langt det er mulig. Mye posisjonsproblematikk kan løses ved hjelp av `flex` og `grid`.
-- Unngå å hardkode verdier som farger og størrelser. Bruk CSS-variabler, og helst noen som er i bruk flere steder. Et unntak her er mediaspørringer, hvor variabler ikke er tilgjengelige.
-- Bruk relative enheter (som `rem` og `em`) til å angi størrelser på skrift, ikoner og avstander. Da sikrer vi at størrelsene følger brukerens innstillinger.
-- Bruk pseudoklasser fremfor egendefinerte klasser og attributtselektorer der det lar seg gjøre. Bruk for eksempel `:hover` i stedet for å bruke Javascript til å utlede hvorvidt musen er over elementet eller ikke, og `:disabled` i stedet for `[disabled]`.
-- `!important` skal kun brukes som en siste utvei, dersom det ikke er mulig å øke spesifisiteten innen rimelighetens grenser.
+# CSS and HTML
+## General
+- Global CSS variables within a package should be prefixed with the package name.
+- Visual presentation should generally be implemented with CSS only. For example, use `border` in CSS instead of `<hr>` (`divider`) in HTML. This maintains a clear distinction between style and content.
+- Avoid using `position` in CSS as much as possible. Many positioning issues can be solved using `flex` and `grid`.
+- Avoid hardcoding values like colours and sizes. Use CSS variables, preferably ones used in multiple places. An exception here is media queries, where variables are not available.
+- Use relative units (such as `rem` and `em`) to specify sizes for fonts, icons, and spacing. This ensures sizes follow the user's browser settings.
+- Use pseudo-classes instead of custom classes and attribute selectors where possible. For example, use `:hover` instead of using JavaScript to determine whether the mouse is over an element, and `:disabled` instead of `[disabled]`.
+- `!important` should only be used as a last resort if it is not possible to increase specificity within reasonable limits.
 
-## Klassenavn
-- Vi skiller på to typer klassenavn: _Hovedklasser_, som beskriver hva noe er, og _tilstandsklasser_, som beskriver en tilstand.
-  - En hovedklasse bør være et substantiv, for eksempel `button`.
-  - En tilstandsklasse bør fortelle hva tilstanden er, for eksempel `closed` eller `withValue`.
-- Alle elementer som har én eller flere tilstandsklasser bør også ha en hovedklasse. Når vi bruker en tilstandsklasse i en CSS-selektor, bør vi også referere til hovedklassen, for eksempel `.textField.empty` (her er `textField` hovedklassen og `empty` tilstandsklassen). Hadde vi brukt [BEM-konvensjonen](https://css-tricks.com/bem-101/), ville dette tilsvart `.textField--empty`.
-- Vi bruker ikke BEM-konvensjonen. Når vi bruker CSS-moduler kombinert med regelen over, løser vi de samme utfordringene som BEM-konvensjonen ville løst.
-- Klassenavn skal i utgangspunktet ikke forholde seg til utseendemessige forhold. For eksempel bør vi unngå klassenavn som `red` og `withSpacingOnTop`. Se det første punktet for eksempler på gode klassenavn.
+## Class Names
+- We distinguish between two types of class names: _Main classes_, which describe what something is, and _state classes_, which describe a state.
+  - A main class should be a noun, e.g., `button`.
+  - A state class should describe the state, e.g., `closed` or `withValue`.
+- All elements with one or more state classes should also have a main class. When using a state class in a CSS selector, we should also reference the main class, e.g., `.textField.empty` (here, `textField` is the main class and `empty` is the state class). If we were using the [BEM convention](https://css-tricks.com/bem-101/), this would correspond to `.textField--empty`.
+- We do not use the BEM convention. When using CSS modules combined with the rule above, we solve the same challenges that the BEM convention would address.
+- Class names should generally not relate to appearance. For example, avoid class names like `red` and `withSpacingOnTop`. See the first point for examples of good class names.
