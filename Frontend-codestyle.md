@@ -102,15 +102,17 @@ function App(): React.ReactNode {
 
   const firstTermId = React.useId();
   const secondTermId = React.useId();
+  const outputId = React.useId();
 
   return (
-    <>
+    <form>
       <label htmlFor={firstTermId}>First term</label>
       <input id={firstTermId} type='number' value={firstTerm} onChange={handleFirstTermChange}/>
       <label htmlFor={secondTermId}>Second term</label>
       <input id={secondTermId} type='number' value={secondTerm} onChange={handleSecondTermChange}/>
-      <p>The sum is {sum}.</p>
-    </>
+      <label htmlFor={outputId}>Sum</label>
+      <output id={outputId} htmlFor={`${firstTermId} ${secondTermId}`}>{sum}</output>
+    </form>
   );
 }
 ```
