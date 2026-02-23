@@ -1,8 +1,5 @@
 Here is an overview of the rules we follow in the frontend code.
 
-> [!NOTE]
-> This page is a work in progress.
-
 # Typescript
 ## Code rules
 - Functions must always have a return type.
@@ -119,7 +116,7 @@ function App(): React.ReactNode {
 In this simple example, this may look like over-engineering. However, most real cases are more complex than this, and that's when this really pays off. We don't want our tests to simulate rendering the same component dozens of times just to check the behaviour of some data conversion algorithm.
 
 ## Keeping components pure
-This is really a general rule of React, and not an internal guideline, but impure components are such a common source of bugs that it should not be unmentioned. A React component should not do any impure operation (for example mutating global data or calling functions with unpredictable output) during the rendering process. A component should behave the same no matter how many times it is rerendered. This is explained in detail in [React's article on keeping components pure](https://react.dev/learn/keeping-components-pure).
+This is in fact a general rule of React, and not an internal guideline, but impure components are such a common source of bugs that it should not be unmentioned. A React component should not do any impure operation (for example mutating global data or calling functions with unpredictable output) during the rendering process. A component should behave the same no matter how many times it is rerendered. This is explained in detail in [React's article on keeping components pure](https://react.dev/learn/keeping-components-pure).
 
 ## CSS modules
 We use CSS modules tied to each component. The file name should match the component name with the suffix `.module.css`. We aim to separate style-related code from the actual content, so avoid using the `style` attribute as much as possible. See [the "CSS and HTML" section](#css-and-html) for detailed guidelines on how we use CSS.
@@ -141,8 +138,8 @@ We use [React Testing Library](https://testing-library.com/docs/react-testing-li
 ## Use of `Context`
 `Context` is a very useful tool in React, but it is important to use it sparingly. While it can save many lines of code, it also makes it harder to see what data a component depends on and where it comes from. We use `Context` to solve the following problems:
 
-- **Fetching data from a globally available source.** This could be data from the Tanstack Query store or data from the user's browser, such as cookies. The advantage of using `Context` in this case is that it makes it easy to mock this data in tests. React Router also falls into this category. In tests dependent on React Router, we should use `MemoryRouter` to mock parameters from the URL.
-- **Passing data between composite components.** Some components, especially in `@studio/components`, are designed to be used together. When such a component depends on data from a parent component, `Context` is the most natural solution.
+- **Fetching data from a globally available source.** This could be data from the Tanstack Query store or data from the user's browser, such as cookies and local storage. The advantage of using `Context` in this case is that the components become independent of these sources and consequently it's easier to mock these data in tests. React Router also falls into this category. In tests dependent on React Router, we should use `MemoryRouter` to mock parameters from the URL.
+- **Passing data between compound components.** Some components, especially in `@studio/components`, are designed to be used together. When such a component depends on data from a parent component, `Context` is the most natural solution.
 - **Internally within large components.** In some situations, it may make sense to use `Context` to manage state data in a large component to avoid props drilling. However, this negatively impacts the scalability of child components using this data, so it is important to only do this when the child components are not intended to be reused elsewhere in the solution. In these situations, we should always consider passing the data through props instead.
 
 In all situations not mentioned above, we pass data through props. It can often be tempting to use `Context` to reduce the number of props, but this does not actually solve much, as the component still has the same **dependencies** on information. `Context` just makes it harder to find the source of the information. Also, if a component has many props, it may be a symptom of poorly structured data.
