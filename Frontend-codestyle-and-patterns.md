@@ -173,3 +173,22 @@ We have delibaretely chosen to use plain CSS files with no other tooling than th
 - There is sufficient browser support for popular features that were previously only available through compile-time tools like Sass and Less
 - Developers don't need to learn yet another tool that will probably become obsolete in near future
 - Abstracting CSS into own files adheres to the single responsibility principle, since it keeps styling separated from the content, contrary to tools with style-based class names (like Bootstrap and Tailwind) and CSS-in-JS tools (like Styled Components)
+
+# Use native browser tools when possible
+In many situations it may look like we need to implement some advanced functionality, while there are already good solutions to the problem available in the browser. In these situations, we should strive to use the native solution. Here are some examples of what this mean:
+- Use [alert](https://developer.mozilla.org/en-US/docs/Web/API/Window/alert), [confirm](https://developer.mozilla.org/en-US/docs/Web/API/Window/confirm) and [prompt](https://developer.mozilla.org/en-US/docs/Web/API/Window/prompt) instead of custom dialogs
+- Use `<input type="date"/>` instead of implementing a custom date picker or using one from a library
+- Use native validation tools in forms, e.g., [reportValidity](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/reportValidity)
+- Use pseudo-classes in CSS instead of React state if possible
+
+This has already been a topic of discussion sevaral times within our team, and one reoccuring argument against this approach is the limited possibility to change the design of the built-in tools. But this is also an advantage: Looking the same on every single website, they are very predictable, which in the end is what matters the most for the users.
+
+Here are some other considerable advantages:
+- We may spend more time on more important things
+- Custom-made solutions for these problems are often associated with bugs, which we don't need to worry about when choosing a built-in one
+- Being around in the browsers for many years, these solutions are heavily tested by millions of users
+- The solutions are supported by assistive technologies and they automatically adapt to the user's browser settings, all of which add to the list of things we don't need to worry about
+- The code becomes more clean and simple
+
+
+
