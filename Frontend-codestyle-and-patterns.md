@@ -181,7 +181,7 @@ In many situations it may look like we need to implement some advanced functiona
 - Use native validation tools in forms, e.g., [reportValidity](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/reportValidity)
 - Use pseudo-classes in CSS instead of React state if possible
 
-This has already been a topic of discussion sevaral times within our team, and one reoccuring argument against this approach is the limited possibility to change the design of the built-in tools. But this is also an advantage: Looking the same on every single website, they are very predictable, which in the end is what matters the most for the users.
+This has already been a topic of discussion several times within our team, and one reoccuring argument against this approach is the limited possibility to change the design and content of the built-in tools. But this is also an advantage: Looking the same on every single website, they are very predictable, which in the end is what matters the most for the users.
 
 Here are some other considerable advantages:
 - We may spend more time on more important things
