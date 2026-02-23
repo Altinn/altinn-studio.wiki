@@ -169,3 +169,10 @@ In all situations not mentioned above, we pass data through props. It can often 
 - All elements with one or more state classes should also have a main class. When using a state class in a CSS selector, we should also reference the main class, e.g., `.textField.empty` (here, `textField` is the main class and `empty` is the state class). If we were using the [BEM convention](https://css-tricks.com/bem-101/), this would correspond to `.textField--empty`.
 - We do not use the BEM convention. When using CSS modules combined with the rule above, we solve the same challenges that the BEM convention would address.
 - Class names should generally not relate to appearance. For example, avoid class names like `red` and `withSpacingOnTop`. See the first point for examples of good class names.
+
+## Choice of CSS tools
+We have delibaretely chosen to use plain CSS files with no other tooling than the CSS Modules framework. The reasoning behind this is as follows:
+- Modern CSS features make it much easier to work with CSS now than only a few years ago
+- There is sufficient browser support for popular features that were previously only available through compile-time tools like Sass and Less
+- Developers don't need to learn yet another tool that will probably become obsolete in near future
+- Abstracting CSS into own files adheres to the single responsibility principle, since it keeps styling separated from the content, contrary to tools with style-based class names (like Bootstrap and Tailwind) and CSS-in-JS tools (like Styled Components)
