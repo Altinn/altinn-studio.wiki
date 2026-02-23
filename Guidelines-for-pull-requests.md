@@ -8,7 +8,7 @@ Write a clear description of the change to make the job easier for the reviewer.
 
 Use the description template effectively. If something in the template is not relevant, remove it so the description does not appear incomplete. Avoid leaving placeholders like “#{issue number}” and unchecked boxes. Otherwise, the reviewer may be unsure whether you have addressed everything.
 
-Refer to issues on the Github board if possible. A code change may be relevant to an issue even if it does not directly resolve it. For example, if you add a component because you need it to solve a larger issue, the component is relevant to that issue. If there is no issue to refer to, explain why the change is important. Ideally, this should have been clarified with the team beforehand.
+Refer to issues on the Github board if possible. A pull request may be relevant to an issue even if it does not directly resolve it. For example, if you add a component because you need it to solve a larger issue, the component is relevant to that issue. If there is no issue to refer to, explain why the change is important. Ideally, this should have been clarified with the team beforehand.
 
 A good description is not only important for those reviewing the code. It makes it easier for **the entire team** to see what changes have been made over time. This is especially useful when studying the history to understand the reasoning behind a specific line of code, so remember that the description remains stored after the code is merged and can be used as a reference in the future. Unlike comments in the code, a PR description cannot become outdated since it belongs to a specific point in history.
 
