@@ -12,11 +12,11 @@ Refer to issues on the Github board if possible. A code change may be relevant t
 
 A good description is not only important for those reviewing the code. It makes it easier for **the entire team** to see what changes have been made over time. This is especially useful when studying the history to understand the reasoning behind a specific line of code, so remember that the description remains stored after the code is merged and can be used as a reference in the future. Unlike comments in the code, a PR description cannot become outdated since it belongs to a specific point in history.
 
-## Keep changes small
+## Keep changes small and in scope
 
-If the change is large, consider whether you can split it into smaller, manageable parts. Reviewers and testers cannot effectively handle large changes. By keeping changes small, you not only make the job easier for others, but also get your code merged faster and avoid extensive merge conflicts. The risk of errors is also reduced since reviewers and testers are less likely to miss important details.
+If the pull request is large, consider whether you can split it into smaller, manageable parts. Reviewers and testers cannot effectively handle large changes. By keeping changes small, you not only make the job easier for others, but also get your code merged faster and avoid extensive merge conflicts. The risk of errors is also reduced since reviewers and testers are less likely to miss important details.
 
-Even if the change is small, a code change should only address one thing. If you want to fix other minor issues at the same time, create separate pull requests for them. Such “minor issues” can quickly spark discussions that delay the merge, even if the main problem is resolved. Commits that address multiple things at once also make it harder to use the version history as a debugging tool.
+Even if the change is small, a pull request should only address one thing. If you want to fix other minor issues at the same time, create separate pull requests for them. Such “minor issues” can quickly spark discussions that delay the merge, even if the main problem is resolved. Commits that address multiple things at once also make it harder to use the version history as a debugging tool.
 
 ## Be patient
 
@@ -88,4 +88,4 @@ We use the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/
 
 In addition to these, `chore` is an established type, used for example in automated pull requests by Renovate. Use this as a last resort if nothing else fits.
 
-In addition to following this syntax, it is important that the title includes _what_ is being changed and _where_ the change occurs. The latter can be omitted if it is implicit.
+Finally, it is important that the title includes _what_ is being changed and _where_ the change occurs. The latter can be omitted if it is implicit.
