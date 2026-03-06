@@ -2,6 +2,19 @@ Here is an overview of the guidelines we follow when submitting pull requests (P
 
 # Practical guidelines
 
+- "Conventional Commit"-style titles
+- Clear description, explain why the change is introduced, reference issues
+- 1 approval required:
+  - Significant changes and decisions need code review from another developer on your team/squad
+    - Examples: new public APIs, larger refactorings, design/behavioral changes
+  - Self-approve through `approve` label accepted if
+    - Change is small/low risk
+    - Change already agreed upon in design meetings, ADRs or similar
+    - Review will be done async so as to not block or interrupt
+- Checks need to be green
+
+See more info below
+
 ## Write a clear description
 
 Write a clear description of the change to make the job easier for the reviewer. Refer to relevant issues and include images/videos if the changes are visual. Explain the choices you have made.
