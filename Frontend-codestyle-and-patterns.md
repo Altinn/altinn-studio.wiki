@@ -177,7 +177,7 @@ We have delibaretely chosen to use plain CSS files with no other tooling than th
 # Use native browser tools when possible
 In many situations it may look like we need to implement some advanced functionality, while there are already good solutions to the problem available in the browser. In these situations, we should strive to use the native solution. Here are some examples of what this means:
 - Use [alert](https://developer.mozilla.org/en-US/docs/Web/API/Window/alert), [confirm](https://developer.mozilla.org/en-US/docs/Web/API/Window/confirm) and [prompt](https://developer.mozilla.org/en-US/docs/Web/API/Window/prompt) instead of custom dialogs
-- Use `<input type="date"/>` instead of implementing a custom date picker or using one from a library
+- Use `<input type="date"/>` instead of implementing a custom date picker or using one from a library (see also [The Design System's article on the topic](https://designsystemet.no/no/patterns/date-and-time))
 - Use native validation tools in forms, e.g., [reportValidity](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/reportValidity)
 - Use pseudo-classes in CSS instead of React state if possible
 
