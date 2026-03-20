@@ -12,6 +12,9 @@ The Designer frontend is a [React](https://react.dev/)-based app written in [Typ
 ### Tools for testing and quality assurance
 We use [Jest](https://jestjs.io/) for unit tests of the Typescript code, combined with [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) for testing React functionality.
 
+#### Using test ID's and the `testids` file
+Both Playwright and React Testing library supports locating DOM elements with the `data-testid` attribute. Using this should be a last resort, but when it's needed, the test ID should be placed in a variable in [the testids.js file](https://github.com/Altinn/altinn-studio/blob/main/src/Designer/frontend/testing/testids.js). This allows us to share test ids between the frontend code and the test files in both component and end-to-end tests. This file should not be used for anything else than `data-testid` variables.
+
 ### File structure
 | Folder            | Description                                                                                                                                                                                        |
 |-------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
