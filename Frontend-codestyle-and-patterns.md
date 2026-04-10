@@ -19,7 +19,7 @@ Here is an overview of the rules we follow in the frontend code.
 We use [Jest](https://jestjs.io/) as the testing framework for TypeScript.
 
 ### Use of `describe` blocks
-Unit tests for a given function should be grouped in a `describe` block named after the function. We also group all tests in the same file into one large `describe` block, as some code tools (e.g., WebStorm) provide utilities that make it easy to trigger all tests in one such block vg .
+Unit tests for a given function should be grouped in a `describe` block named after the function. We also group all tests in the same file into one large `describe` block, as some code tools (e.g., WebStorm) provide utilities that make it easy to trigger all tests in one such block.
 
 Example:
 ```typescript
@@ -134,6 +134,7 @@ We use [React Testing Library](https://testing-library.com/docs/react-testing-li
 - Selectors in tests should be chosen according to [the priority guidelines](https://testing-library.com/docs/queries/about/#priority).
 - All functions used by React components (i.e., functions at the top of the data processing layer) must have their own unit tests.
 - We use `toBeInTheDocument` in tests to verify that an element is accessible. (A `get` function is generally sufficient; `toBeInTheDocument` is only to clarify what we are testing.)
+- `query`-prefixed selectors should only be used to check that something does _not_ exist. In all other cases, we use selectors prefixed with `get` and `find`.
 
 ## Use of `Context`
 `Context` is a very useful tool in React, but it is important to use it sparingly. While it can save many lines of code, it also makes it harder to see what data a component depends on and where it comes from. We use `Context` to solve the following problems:
