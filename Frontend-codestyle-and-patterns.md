@@ -120,7 +120,7 @@ This is in fact a general rule of React, and not an internal guideline, but impu
 
 Here are some practices to follow in order to avoid common mistakes:
 - Do not mutate state inside `useEffect` or directly on render; use event listeners
-- Treat all props as `readonly`
+- Treat all props as read-only (Typescript's `readonly` keyword is really helpful)
 - Avoid side-effects on render
 
 ## CSS modules
