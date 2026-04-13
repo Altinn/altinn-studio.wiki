@@ -118,6 +118,11 @@ In this simple example, this may look like over-engineering. However, most real 
 ## Keeping components pure
 This is in fact a general rule of React, and not an internal guideline, but impure components are such a common source of bugs that it should not be unmentioned. A React component should not do any impure operation (for example mutating global data or calling functions with unpredictable output) during the rendering process. A component should behave the same no matter how many times it is rerendered. This is explained in detail in [React's article on keeping components pure](https://react.dev/learn/keeping-components-pure).
 
+Here are some practices to follow in order to avoid common mistakes:
+- Do not mutate state inside `useEffect` or directly on render; use event listeners
+- Treat all props as `readonly`
+- Avoid side-effects on render
+
 ## CSS modules
 We use CSS modules tied to each component. The file name should match the component name with the suffix `.module.css`. We aim to separate style-related code from the actual content, so avoid using the `style` attribute as much as possible. See [the "CSS and HTML" section](#css-and-html) for detailed guidelines on how we use CSS.
 
