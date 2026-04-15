@@ -69,6 +69,9 @@ graph LR
     end
 ```
 
+### Browser navigation
+We use React Router to handle all navigation in the browser. The global `location` variable should never be used directly.
+
 ## Backend
 More information to come.
 
