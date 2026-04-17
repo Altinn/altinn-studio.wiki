@@ -41,7 +41,7 @@ If the change is small and concise, merge conflicts should not be a significant 
 
 ## Pre-review your code
 
-Do what you can to ensure the quality of your code beforehand. This includes proofreading your code and ensuring adequate test coverage. Make sure you follow the principles described on the other pages of this wiki. If you are unsure about the way you have solved something or have difficulty passing all checks, consult another developer to resolve the issues before the code enters the review phase.
+Do what you can to ensure the quality of your code beforehand. This includes proofreading your code and ensuring adequate test coverage. Make sure you follow the principles described on the other pages of this wiki. If you are unsure about the way you have solved something or have difficulty passing all checks, consult another developer to resolve the issues before the code enters the review phase. Finally, check the diff thoroughly for unintended changes. Have you left any temporary hacks or `console.log`'s? Are there format changes made by local, automated tools in unrelated code? Make sure to remove those.
 
 Submit the code in the state in which you would prefer to find it yourself.
 
