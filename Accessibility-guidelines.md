@@ -12,7 +12,7 @@ So our job is not only to build accessible UI for ourselves. It is to build a sy
 
 ## How our components are built
 
-The components in Altinn Studio and the Altinn app component library are built to meet **all WCAG 2.2 AA requirements** and the WAI-ARIA Authoring Practices, and to go beyond that where it improves real-world use:
+The components in Altinn Studio and the Altinn app component library are built to meet **all WCAG 2.1 AA requirements** and the WAI-ARIA Authoring Practices, and to go beyond that where it improves real-world use:
 
 - correct semantics by default, with native HTML where possible
 - labels, help text, and error messages wired up out of the box
