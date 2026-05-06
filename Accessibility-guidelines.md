@@ -1,12 +1,5 @@
 # Definition of accessibility
 
----
-tags:
-  - needsReview
----
-
-# Define accessibility
-
 Accessibility means designing and running services so that as many people as possible can use them in a good way, regardless of age, functional ability or level of education.
 
 For Digdir, accessibility is not only about meeting legal requirements. It is also about values and about respecting people. The goal is to make the threshold as low as possible for as many users as possible.
