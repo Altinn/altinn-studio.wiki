@@ -12,7 +12,7 @@ So our job is not only to build accessible UI for ourselves. It is to build a sy
 
 ## How our components are built
 
-The components in Altinn Studio and the Altinn app component library are built to meet **all WCAG 2.1 AA requirements** and the WAI-ARIA Authoring Practices, and to go beyond that where it improves real-world use:
+The components in Altinn Studio and the Altinn app component library are built to meet **all WCAG 2.2 AA requirements** and the WAI-ARIA Authoring Practices, and to go beyond that where it improves real-world use:
 
 - correct semantics by default, with native HTML where possible
 - labels, help text, and error messages wired up out of the box
@@ -25,6 +25,13 @@ The components in Altinn Studio and the Altinn app component library are built t
 "Beyond WCAG" means we also care about clarity, predictability, recovery from mistakes, plain language, and cognitive load — things that affect whether real users complete a service, not only whether the page passes a checker.
 
 For Altinn this is not a compliance exercise. It is product quality, inclusion, and trust. The goal is for the platform to work for as many people as possible — both the people building services and the citizens using them.
+
+### Norwegian regulation: requirements for public and private sector
+
+> **The public sector must follow 48 requirements, while the private sector must follow 35 requirements.**
+> These are minimum requirements. Filter by public or private sector to show the requirements that apply to your organisation.
+
+Altinn is used by both. We design and build our components to meet the public-sector set (48 requirements) by default, so a service built in Altinn Studio never falls below the strictest minimum — regardless of whether the organisation using the component is public or private.
 
 ## Why it matters here specifically
 
@@ -123,4 +130,12 @@ If a component can be used in an inaccessible way, the documentation must explai
 
 ## Document each component
 
-Every component should explain what it is for, and we should show some of the known issues - and some does and donts
+Every component should explain what it is for, list the known issues, and include short do's and don'ts so the next team picks it up correctly.
+
+A useful component page contains:
+
+- **What it's for** — one sentence on the intended use.
+- **Do** — short bullets on the right way to use it.
+- **Don't** — short bullets on common misuse and why it breaks accessibility.
+- **Known issues** — open accessibility bugs or limitations, with links to the issue tracker.
+- **Verify before release** — what consumers must check (keyboard, screen reader, error state, zoom).
