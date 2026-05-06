@@ -123,4 +123,4 @@ If a component can be used in an inaccessible way, the documentation must explai
 
 ## Document each component
 
-Every shared component should explain what it is for
+Every component should explain what it is for, and we should show some of the known issues - and some does and donts
