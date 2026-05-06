@@ -1,99 +1,172 @@
-# Definition of accessibility
+# Define accessibility
 
-Accessibility means designing and running services so that as many people as possible can use them in a good way, regardless of age, functional ability or level of education.
+Accessibility means designing and building Altinn Studio GUI and Altinn app components so that people can perceive, understand, navigate and use them in a robust way, regardless of functional ability, context or assistive technology.
 
-For Digdir, accessibility is not only about meeting legal requirements. It is also about values and about respecting people. The goal is to make the threshold as low as possible for as many users as possible.
+For Altinn, accessibility is not only about compliance. It is also about product quality, inclusion and trust. The goal is to make the platform and its components work for as many people as possible, across different services, devices and situations.
 
-This is an ambitious goal. Some people will still need help from others in daily life, whether they use paper-based services, manual processes or digital services. Even so, service owners should aim to remove as many barriers as possible.
+## Understand why this matters
 
-## Understand what this means in practice
+Accessibility decisions made in shared components affect many services at once.
 
-Accessibility means that users should be able to find, understand and complete a service without unnecessary barriers.
+When a design pattern, component or interaction works poorly, the problem can be repeated across multiple forms, apps and user journeys. When accessibility is built in well, teams can reuse safe patterns and reduce risk across the platform.
 
-This includes users who may have challenges related to:
-- vision
-- hearing
-- mobility
-- reading and writing
-- memory and concentration
-- language and digital skills
+This makes accessibility a core quality attribute for:
+- design systems
+- shared components
+- form patterns
+- interaction patterns
+- validation patterns
+- content presentation
+- end-to-end service flows
 
-For a service owner, this means that accessibility is part of service quality. It affects whether people can use the service independently, whether they can trust the service and whether the service works equally well for different groups.
+## Understand what accessibility includes
 
-## Understand why this matters for service owners
+Accessibility includes more than screen reader support.
 
-Accessibility affects:
-- user experience
-- legal compliance
-- quality
-- trust
-- cost
-- risk
+In Altinn Studio GUI and Altinn app components, accessibility includes:
+- clear structure and semantics
+- keyboard access
+- visible focus
+- correct names, labels and instructions
+- understandable error handling
+- sufficient colour contrast
+- support for zoom and reflow
+- predictable behaviour
+- compatibility with assistive technologies
+- support for users with cognitive, visual, hearing and motor impairments
 
-If a service is difficult to use, more people may need help, support costs may increase and more users may fail to complete the service. Problems found late can also be more expensive to fix.
+A component is not accessible only because it looks simple or passes a single automated test.
 
-## Understand what Altinn provides
+## Treat accessibility as a product requirement
 
-Altinn provides a platform with standard building blocks that can help you create accessible services more safely.
+Accessibility must be treated as a product requirement from the start.
 
-This can reduce risk, but it does not remove the service owner’s responsibility.
+For internal Altinn teams, this means accessibility should influence:
+- component design
+- API design where it affects UI behaviour
+- default states and variants
+- content requirements
+- design tokens
+- interaction models
+- quality assurance
+- documentation
+- release decisions
 
-You still need to make sure that:
-- the content is clear
-- the process is understandable
-- attachments and PDFs are usable
-- custom choices are followed up
-- the service is tested with accessibility in mind
+Accessibility should not be added late as a separate review activity only.
 
-## Understand your responsibility
+## Build safe defaults into components
 
-Accessibility is a shared effort, but the service owner is responsible for making sure the service works well for users.
+Shared components should make the accessible choice the easiest choice.
 
-This includes responsibility for:
-- content and language
-- process choices
-- attachments, PDFs and other documents
-- testing and follow-up
-- keeping accessibility information up to date
+This means components should, when possible:
+- use correct semantics by default
+- expose labels and help text in clear ways
+- connect errors to the right fields
+- support keyboard interaction without extra work
+- provide visible focus states
+- avoid depending on colour alone
+- behave predictably across states
+- guide teams toward accessible usage
 
-If you work with developers, suppliers and Altinn, you should make sure roles and responsibilities are clear early in the work.
+If a component can be used in an inaccessible way, the documentation should explain the risk clearly.
 
-## Understand the role of the accessibility statement
+## Reduce accessibility risk at platform level
 
-Public digital services must have an accessibility statement. This statement describes how the service meets accessibility requirements and where there are known gaps.
+Platform teams have a special responsibility because their choices scale.
 
-For a service owner, this means that you need enough insight into your service to describe:
-- what works well
-- what does not fully meet the requirements
-- what users can do if they face barriers
+A weakness in a shared component or pattern can create repeated barriers across many services. A strong accessible default can improve quality across the same services.
 
-The accessibility statement should stay updated when the service changes.
+For Altinn teams, this means the responsibility is not limited to whether a single component can technically meet requirements. The responsibility also includes:
+- whether the component encourages correct use
+- whether the design supports understanding
+- whether the documentation explains limitations
+- whether teams can test the component in realistic user flows
+- whether customisation options introduce hidden risk
 
-## Ask these questions early
+## Design for real use, not ideal use
 
-Ask your developers or suppliers:
-- Which parts of the service use standard Altinn solutions?
-- Which parts need extra follow-up for accessibility?
-- Do we use attachments or PDFs that users must understand to complete the service?
-- Have we chosen a process that increases accessibility risk?
-- What do we need to test before launch?
-- Who updates the accessibility statement when the service changes?
+Components should work in real situations, not only in ideal demos.
 
-## Choose the safest option when possible
+Users may:
+- use keyboard only
+- use screen readers
+- zoom the interface
+- use mobile devices
+- need extra time
+- rely on clear language and clear feedback
+- make mistakes and need help recovering
 
-Standard solutions are often the safest choice.
+Accessibility work should reflect these situations in design, implementation and testing.
 
-Risk usually increases when the service uses:
-- custom frontend, which means a self-built user interface instead of Altinn’s standard user interface
-- complex processes with several steps, such as data, signing and payment in the same flow
-- custom components
-- important information in PDFs or attachments
-- dynamic content that changes while the user is working
+## Define responsibility clearly
 
-These choices are possible, but they usually require more follow-up, more testing and sometimes more specialist support.
+Accessibility in Altinn is a shared responsibility.
+
+For teams that build Altinn Studio GUI and Altinn app components, this includes responsibility for:
+- accessible interaction design
+- accessible visual design
+- semantic HTML and ARIA only when needed
+- robust keyboard behaviour
+- screen reader behaviour
+- responsive behaviour
+- clear documentation
+- realistic test coverage
+- known limitations and follow-up
+
+Service owners are still responsible for the final service, but internal platform teams are responsible for making safe and accessible implementation easier.
+
+## Document intended use and risky use
+
+Each shared component should explain:
+- what the component is for
+- when it is a safe choice
+- when another pattern is better
+- what accessibility requirements apply
+- what teams must verify before release
+- what customisation may increase risk
+
+This is especially important for components used in forms, where labels, help text, validation, dynamic updates and error messages affect whether users can complete a task.
+
+## Test beyond automated checks
+
+Automated testing is useful, but it is not enough.
+
+Teams should also test:
+- keyboard-only use
+- screen reader behaviour
+- focus order
+- zoom and reflow
+- error handling
+- dynamic updates
+- mobile behaviour
+- realistic form completion
+
+This matters especially for components with:
+- custom interaction patterns
+- composite behaviour
+- conditional visibility
+- asynchronous updates
+- file upload
+- date input
+- selection controls
+- validation and error summary patterns
+
+## Use accessibility to improve the system
+
+Accessibility findings should improve the shared system, not stay local.
+
+If one team discovers that a component pattern fails users, the result should be used to improve:
+- the component itself
+- design guidance
+- implementation guidance
+- examples
+- testing guidance
+- safe defaults
+
+This helps prevent the same issue from appearing across multiple apps.
 
 ## Remember the main point
 
-Accessibility means making the service usable for as many people as possible.
+Accessibility means building Altinn Studio GUI and Altinn app components so that more people can use services successfully, independently and with confidence.
 
-For service owners, this is not only a technical or legal topic. It is part of responsible service design, good user experience and sound risk management.
+For Altinn’s internal teams, accessibility is a shared product responsibility. It must be built into design, components, defaults, documentation and testing from the start.
