@@ -141,273 +141,209 @@ A useful component page contains:
 - **Verify before release** — what consumers must check (keyboard, screen reader, error state, zoom).
 
 
-Accessibility (WCAG) SOP for Product Teams — Definition of a Good Delivery
+---
+tags:
+  - needsReview
+audience: design, dev, qa, po
+companion: accessibility-for-dev-and-design.md
+---
+
+# Accessibility SOP — Definition of Good Delivery
+
+> Companion to *Accessibility in Altinn Studio and Altinn apps*. That document covers the **principles** (what accessibility means for us, how our components are built, design and dev guidance). This one covers the **process**: how a team plans, builds, tests, ships, and maintains accessible work — and the templates, gates, and severity model we use to do it consistently.
+>
+> If you find yourself looking up *what* good looks like at a component level, read the companion doc. If you're looking up *how* we run the work, you're in the right place.
+
+## 1. Purpose and scope
+
+- Ensure accessible, compliant, and inclusive deliveries; reduce rework; protect users' rights.
+- Applies to all product teams shipping user-facing web or app experiences, including internal tools and public services.
+- Standards baseline: WCAG 2.1 AA today, moving designs and tests toward WCAG 2.2 AA where feasible. For the Norwegian public-sector requirement set (48 criteria) and how we meet it, see the companion doc.
+
+## 2. What "Good Delivery" means
+
+A delivery is accessible enough to ship when:
+
+- no blocker-level WCAG failures remain
+- high and medium issues have owners and target dates
+- the testing playbook (automated + manual) has been executed and the evidence is recorded
+- the accessibility statement has been assessed and updated if conformance changed
+- the team understands the remaining risks and tracks the follow-ups
+
+This is the bar. Anything less is not "Done".
+
+## 3. Roles and responsibilities
+
+### Product Owner
+- Owns compliance posture and the accessibility statement lifecycle.
+- Ensures accessibility acceptance criteria exist on epics and issues.
+- Prioritises accessibility remediation in the backlog by severity and user impact.
+
+### Designers
+- Apply the design guidance in the companion doc.
+- Document keyboard interaction, focus order, and screen-reader announcements for every non-trivial UI before it is built.
+
+### Developers
+- Apply the dev guidance in the companion doc.
+- Run automated accessibility checks locally and in CI; fix failures before merge.
+- Pair with designers and QA to validate behaviour with assistive tech.
+
+### QA / Testers
+- Execute the testing playbook (section 6), record evidence, and classify severity.
+- Verify fixes and guard against regressions during releases.
+
+### Everyone
+Accessibility is a shared responsibility. No work is "Done" until accessibility is addressed as defined here.
+
+## 4. Workflow by delivery phase
+
+### 4.1 Discovery and design
+- State accessibility goals and constraints in the brief or epic.
+- Reuse design system components; document any deviation and why.
+- For interactive patterns (dialogs, menus, modals, lists, tables, drag-and-drop): define the keyboard map, focus order, roving `tabindex` if used, ARIA roles and states, live regions, and announced messages.
+- Provide content guidance: clear headings, labels, instructions, error prevention, and plain language.
+- Specify contrast tokens (≥4.5:1 for body text, ≥3:1 for large text and non-text UI indicators).
+- Prototype with reduced motion enabled and verify zoom/responsive behaviour up to 400%.
+
+### 4.2 Build
+- Structure: headings in order, landmarks, lists, tables with proper headers and associations.
+- Controls: native elements where possible; expose name, role, value to AT.
+- Focus: logical tab sequence, no traps, visible focus ring, return focus after modal or route changes.
+- State: use ARIA to reflect state (`expanded`, `selected`, `invalid`) — not to fix wrong HTML.
+- Media: captions for video, transcripts for audio, alt text for images; no auto-play with sound.
+- Resilience: handle low bandwidth, offline states, and forced-colors / high-contrast modes gracefully.
+
+### 4.3 Test
+- Run automated checks locally and in CI; address violations before code review completes.
+- Manual quick pass: keyboard-only, screen-reader smoke test, zoom and reflow, contrast, mobile interaction, forms and validation.
+- Cross-browser: at least Chromium and Firefox; include the platform's assistive tech where applicable.
+- Record evidence (screenshots, video, screen-reader output) and link issues to the relevant WCAG criterion.
+
+### 4.4 Release
+- Accessibility gate: no open blockers; high and medium issues have owners and timelines.
+- Assess accessibility-statement impact; update it if conformance changed or new deviations were introduced.
+- Communicate known limitations and mitigations in release notes when user impact is material.
+
+### 4.5 Maintenance
+- Allocate recurring time for accessibility hygiene: backlog grooming, retests, dependency updates, regression checks.
+- Run periodic manual audits on key flows and newly added components.
+- Monitor analytics, error logs, and support tickets for signals of accessibility problems.
+
+## 5. Accessibility Definition of Done (paste into issues/PRs)
+
+```
+- [ ] Design documented: keyboard map, focus order, labels, errors, announcements
+- [ ] Contrast, colour, and motion considerations specified and implemented
+- [ ] Semantic structure and landmarks implemented; design-system components reused
+- [ ] Keyboard-only navigation works; visible focus states present
+- [ ] Screen-reader smoke test on primary browsers/platforms; announcements make sense
+- [ ] Automated checks (axe, WAVE/ARC, or equivalent) pass — no blocker violations
+- [ ] Forms: labels, instructions, required/invalid states, error association and summaries
+- [ ] Media: alt text, transcripts, captions provided as applicable
+- [ ] Documentation updated; accessibility-statement impact assessed and handled if needed
+- [ ] No known blocker-level WCAG failures remain
+```
 
-This Standard Operating Procedure (SOP) gives product teams (designers and developers) clear, practical guidance to build, test, document, and ship accessible products that comply with WCAG and Norwegian universal design requirements. It defines what “good delivery” means for accessibility and how to achieve it.
+## 6. Testing playbook
 
-This page is the English companion to our Norwegian accessibility routine. It consolidates roles, workflows, checklists, and templates so teams can execute consistently.
+### 6.1 Automated checks
+- Local: axe DevTools (or equivalent) in-browser; HTML and ARIA linters.
+- CI: `axe-core`, `pa11y`, `jest-axe`, or equivalent; fail builds on blocker findings.
+- Limitation: automated tools catch a fraction of real issues. Manual testing is mandatory.
 
-1. Purpose and Scope
+### 6.2 Manual quick pass
+- **Keyboard:** Tab / Shift+Tab, Enter / Space, Arrow keys where applicable. No traps. Logical order. Visible focus. Skip links work.
+- **Screen reader:** navigate headings, regions, links, and form controls; verify names, roles, states, and announcements on key flows.
+- **Zoom and reflow:** up to 400% without horizontal scrolling for text; responsive layouts remain functional.
+- **Contrast:** ≥4.5:1 for body text, ≥3:1 for large text; non-text UI indicators are perceivable.
+- **Forms and errors:** labels connected, helpful messages, programmatic error association, no reliance on colour alone.
+- **Motion and media:** respect `prefers-reduced-motion`; provide controls; no auto-play with sound.
 
-Purpose: ensure accessible, compliant, and inclusive experiences, reduce churn and rework, and protect users’ rights.
+### 6.3 Reporting findings
+- Reference the WCAG 2.1/2.2 success criterion and a technique example when possible.
+- Include steps to reproduce, expected vs actual, environment, evidence, and severity.
+- Group duplicates; link related issues and PRs; add acceptance criteria for the fix and regression checks.
 
-Applies to: all product teams delivering user-facing web or app experiences, including internal tools and public services.
+## 7. Severity and triage
 
-Standards baseline: WCAG 2.1 AA (recommend upgrading designs and tests toward WCAG 2.2 AA where feasible).
+| Severity | Definition | When it must be fixed |
+|---|---|---|
+| **Blocker** | Prevents task completion or critical information access for a group of users. | Before release. |
+| **High** | Significant barrier with workarounds. | Next sprint, or within a defined timeframe. |
+| **Medium** | Noticeable issue with a reasonable workaround. | Scheduled and tracked. |
+| **Low** | Minor issue or enhancement. | Batched; fix when touching relevant code. |
 
-2. Key Definitions
+## 8. Accessibility statement workflow
 
-Universal Design (Accessibility): designing products usable by the widest range of people, regardless of ability, situation, or device.
+- **When to update:** at major releases, when the conformance level changes, when deviations are introduced or resolved, and at least annually.
+- **How:** assess changes during refinement or PR review. If user-facing accessibility behaviour changed, update the statement on **uustatus.no** and link the issues that document deviations and remediations.
+- **Gate:** issues and PRs cannot be set to Done until accessibility-statement impact has been reviewed and any required updates are made.
 
-WCAG: international success criteria organized under four principles: Perceivable, Operable, Understandable, Robust (POUR).
+## 9. Templates
 
-Assistive Technologies (AT): screen readers, screen magnifiers, voice control, switch devices, text-to-speech, braille displays.
+### 9.1 Accessibility bug template
 
-Accessibility Statement: the public record of conformance and known deviations, kept up to date on uustatus.no (for applicable services).
-
-Good Delivery (Accessibility): no blocker-level WCAG failures; high/medium issues triaged with owners and dates; tests executed and documented; statement assessed and updated when needed; team understands the remaining risks and follow-ups are tracked.
-
-3. Roles and Responsibilities
-
-3.1 Product Owner
-
-Owns compliance posture and the accessibility statement lifecycle.
-
-Ensures accessibility acceptance criteria exist for issues and epics.
-
-Prioritizes accessibility remediation in the backlog based on severity and user impact.
-
-3.2 Designers
-
-Design with accessibility from the start, using accessible components and patterns.
-
-Document keyboard interaction, focus order, and screen reader announcements for every complex UI.
-
-Specify color and contrast, error messaging, labels, and instructions; avoid color-only cues.
-
-Provide alternatives for media, animations, and complex graphics.
-
-3.3 Developers
-
-Implement semantic HTML, appropriate ARIA only when necessary, and maintain correct focus management.
-
-Ensure full keyboard operability, visible focus, and accessible names for controls.
-
-Include automated accessibility checks locally and in CI; fix failures before merge.
-
-Pair with designers/QA to validate behavior with assistive tech and browsers/devices.
-
-3.4 QA / Testers
-
-Run the testing playbook (automated + manual), record evidence, and classify severity.
-
-Verify fixes and guard against regressions during releases.
-
-3.5 Everyone
-
-Accessibility is a shared responsibility. No work is “Done” until accessibility is addressed as per this SOP.
-
-4. Workflow by Delivery Phase
-
-4.1 Discovery and Design
-
-State accessibility goals and constraints in briefs and epics.
-
-Use accessible components from the design system; document any deviations.
-
-For interactive patterns (dialogs, menus, modals, lists, tables, drag-and-drop): define keyboard map, focus order, roving tabindex (if used), ARIA roles/states, live regions, and announced messages.
-
-Provide content guidance: clear headings, labels, instructions, error prevention, and plain language.
-
-Contrast: specify tokens meeting at least 4.5:1 for text (3:1 for large text) and sufficient non-text contrast for UI indicators.
-
-Prototype with reduced motion and check zoom/responsive behavior up to 400%.
-
-4.2 Build
-
-Structure: headings in order, landmarks/regions, lists, tables with proper headers and associations.
-
-Controls: use native elements where possible; ensure labels, name/role/value are exposed to AT.
-
-Focus: logical tab sequence, no focus traps, visible focus ring, return focus after modal/route changes.
-
-State: use ARIA carefully to reflect state (expanded, selected, invalid), not to fix incorrect HTML.
-
-Media: captions for video, transcripts for audio, alt text for images; avoid auto-play with sound.
-
-Performance and resilience: handle low bandwidth, offline states, and high-contrast modes gracefully.
-
-4.3 Test
-
-Run automated checks locally and in CI; address violations before code review completes.
-
-Manual checks: keyboard-only pass, screen reader smoke test, zoom/resize, color/contrast, mobile interaction, forms and validation.
-
-Cross-browser: test at least Chromium and Firefox; include platform assistive tech where applicable.
-
-Record evidence (screenshots/video, SR output snippets) and link to issues with WCAG references.
-
-4.4 Release
-
-Accessibility gate: no blocker-level issues open; high/medium issues have owners and timelines.
-
-Assess impact on the accessibility statement; update if conformance changed or new deviations were introduced.
-
-Communicate known limitations and mitigations in release notes when user impact is material.
-
-4.5 Maintenance
-
-Allocate recurring time for accessibility hygiene: backlog grooming, retests, dependency updates, regression checks.
-
-Run periodic manual audits on key flows and newly added components.
-
-Monitor analytics, error logs, and support tickets for signals of accessibility problems.
-
-5. Accessibility Definition of Done (copy for issues/PRs)
-
-Design documented: keyboard map, focus order, labels, errors, announcements.
-
-Contrast, color, and motion considerations specified and implemented.
-
-Semantic structure and landmarks implemented; components from the design system reused where possible.
-
-Keyboard-only navigation works; visible focus states present for interactive elements.
-
-Screen reader smoke test on primary browsers/platforms; announcements make sense.
-
-Automated checks (axe, WAVE/ARC or equivalent) pass with no blocker violations.
-
-Forms: labels, instructions, required/invalid states, error association and summaries.
-
-Media: alt text/transcripts/captions provided as applicable.
-
-Documentation updated; impact on accessibility statement assessed and handled if needed.
-
-No known blocker-level WCAG failures remain.
-
-6. Testing Playbook
-
-6.1 Automated Checks
-
-Local: run axe DevTools or equivalent in-browser; linters for HTML/ARIA.
-
-CI: integrate axe-core, pa11y, or equivalent; fail builds on blocker findings.
-
-Limitations: automated tools catch a subset of issues; manual testing remains mandatory.
-
-6.2 Manual Tests (Quick Pass)
-
-Keyboard: Tab/Shift+Tab, Enter/Space, Arrow keys where applicable; no traps; logical order; visible focus; skip links work.
-
-Screen reader: navigate headings, regions, links, form controls; verify names, roles, states and announcements on key flows.
-
-Zoom and reflow: up to 400% without horizontal scrolling for text content; responsive layouts remain functional.
-
-Color/contrast: verify 4.5:1 for text, 3:1 for large text; non-text UI indicators are perceivable.
-
-Forms and errors: labels connected, helpful messages, programmatic association of errors, no reliance on color alone.
-
-Motion/media: respect reduced motion; provide controls; avoid auto-play with sound.
-
-6.3 Reporting Findings
-
-Reference WCAG 2.1 success criteria and technique examples when possible.
-
-Include steps to reproduce, expected vs actual, environment, screenshots/video, and severity.
-
-Group duplicates; link related issues and PRs; add acceptance criteria for fixes and regression checks.
-
-7. Severity and Triage
-
-Blocker: prevents task completion or critical information access for a group of users. Must fix before release.
-
-High: significant barrier with workarounds. Prioritize in the next sprint or within a defined timeframe.
-
-Medium: noticeable issue with reasonable workaround. Schedule remediation and track.
-
-Low: minor issue or enhancement. Batch and fix when touching relevant code.
-
-8. Accessibility Statement Workflow
-
-When to update: at major releases, when conformance level changes, when new deviations are introduced or resolved, and at least annually.
-
-How: assess changes during refinement or PR review; if user-facing accessibility behavior changed, update the statement on uustatus.no and link issues documenting deviations and remediations.
-
-Gate: issues/PRs cannot be set to Done until the statement impact is reviewed and required updates are made.
-
-9. Templates
-
-9.1 Accessibility Bug (Issue) Template
-
+```
 Title: [Component/Flow] fails [WCAG X.Y.Z Name] at [Page/Route]
-Environment: [Browser/OS/Device/Screen reader if relevant]
+Environment: [Browser / OS / Device / Screen reader if relevant]
 Severity: [Blocker | High | Medium | Low]
 WCAG reference: [e.g., 2.4.3 Focus Order]
 
 Steps to reproduce:
-1. 
-2. 
-3. 
+1.
+2.
+3.
 
 Expected:
-- 
+-
 
 Actual:
-- 
+-
 
 Evidence:
-- [Screenshots / video / SR output snippet]
+- [Screenshots / video / SR output]
 
 Suggested fix / hints:
-- 
+-
 
 Owner:
 - [Assign team member]
+```
 
+### 9.2 PR accessibility checklist
 
-9.2 PR Accessibility Checklist
-
+```
 - [ ] Semantic structure and landmarks are correct
 - [ ] All interactive elements have accessible names
 - [ ] Keyboard: operable, logical order, visible focus, no traps
-- [ ] Screen reader smoke test performed (note browser/AT)
-- [ ] Color/contrast meets thresholds; not relying on color alone
+- [ ] Screen-reader smoke test performed (note browser / AT)
+- [ ] Contrast meets thresholds; not relying on colour alone
 - [ ] Forms: labels, required/invalid states, descriptive errors
 - [ ] Media alternatives provided (alt, captions, transcripts)
 - [ ] Automated checks pass; violations triaged with links
-- [ ] Impact on accessibility statement assessed
+- [ ] Accessibility-statement impact assessed
+```
 
+## 10. Tools and resources
 
-10. Tools and Resources
+- **Automated / CI:** `axe-core`, `pa11y`, `jest-axe`, WAVE, ARC.
+- **Manual aids:** axe DevTools, browser accessibility-tree inspectors, colour contrast analysers.
+- **Assistive tech for smoke tests:** NVDA / JAWS (Windows), VoiceOver (macOS / iOS), TalkBack (Android).
+- **Design system:** reuse accessible components and follow documented patterns.
+- **Learning:** WCAG Quick Reference, ARIA Authoring Practices, plain-language guides.
 
-Automated/CI: axe-core, pa11y, jest-axe, WAVE/ARC.
+## 11. Change log
 
-Manual aids: axe DevTools, browser accessibility tree inspectors, color contrast analyzers.
+- *YYYY-MM-DD* — Created initial English SOP and Definition of Good Delivery.
 
-Assistive tech for smoke tests: NVDA/JAWS (Windows), VoiceOver (macOS/iOS), TalkBack (Android).
+## 12. Links
 
-Design system: use accessible components and follow documented patterns.
-
-Learning: WCAG Quick Reference, inclusive language guides, ARIA Authoring Practices.
-
-11. Change Log
-
-6 May 2026: Created initial English SOP and Definition of Good Delivery.
-
-12. Links
-
-What universal design means for our organization (internal)
-
-UU routine by delivery phase (internal)
-
-How to test (internal)
-
-WCAG test intro (internal PDF)
-
-Accessibility statement guidance (internal)
-
-WCAG 2.1 Overview: https://www.w3.org/TR/WCAG21/
-
-WCAG 2.2 Overview: https://www.w3.org/TR/WCAG22/
-
-ARIA Authoring Practices: https://www.w3.org/WAI/ARIA/apg/
+- Companion: *Accessibility in Altinn Studio and Altinn apps* (principles, component guidance, Norwegian regulation context)
+- Internal: UU routine by delivery phase
+- Internal: How to test
+- Internal: WCAG test intro (PDF)
+- Internal: Accessibility statement guidance
+- [WCAG 2.1 Overview](https://www.w3.org/TR/WCAG21/)
+- [WCAG 2.2 Overview](https://www.w3.org/TR/WCAG22/)
+- [ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/)
+- [uustatus.no](https://uustatus.no)
