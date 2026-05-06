@@ -1,1 +1,2 @@
-# 
+# Definition of accessibility
+
