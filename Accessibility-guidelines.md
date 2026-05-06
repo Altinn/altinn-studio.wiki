@@ -1,9 +1,3 @@
----
-tags:
-  - needsReview
-audience: design, dev
----
-
 # Accessibility in Altinn Studio and Altinn apps
 
 ## What it means for us
